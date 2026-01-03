@@ -6,22 +6,42 @@
   <title>Sekety – Case Study</title>
 
   <style>
+    :root {
+      --accent: #2563eb;
+      --bg: #f9fafb;
+      --card: #ffffff;
+      --text: #1f2937;
+    }
+
+    * {
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: "Segoe UI", Arial, sans-serif;
       margin: 0;
       background: linear-gradient(180deg, #f9fafb, #eef2f7);
-      color: #1f2937;
+      color: var(--text);
       line-height: 1.7;
     }
 
     header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding: 18px 28px;
-      background: white;
+      background: #ffffffd9;
+      backdrop-filter: blur(6px);
       border-bottom: 1px solid #e5e7eb;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      transition: box-shadow .25s ease;
+    }
+
+    header.scrolled {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
     }
 
     header .title {
@@ -38,10 +58,18 @@
     .container {
       max-width: 950px;
       margin: 30px auto 60px;
-      background: white;
+      background: var(--card);
       padding: 32px 36px;
       border-radius: 14px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+
+    .reveal {
+      opacity: 1 !important;
+      transform: translateY(0) !important;
     }
 
     h1, h2 {
@@ -52,12 +80,13 @@
       margin-top: 0;
       margin-bottom: 10px;
       font-size: 30px;
+      line-height: 1.2;
     }
 
     h2 {
       margin-top: 35px;
       font-size: 22px;
-      border-left: 4px solid #2563eb;
+      border-left: 4px solid var(--accent);
       padding-left: 10px;
     }
 
@@ -85,6 +114,19 @@
       padding: 12px 16px;
       border-radius: 10px;
       margin: 10px 0 20px;
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .highlight-box:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.04);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 0 40px;
+      color: #6b7280;
+      font-size: 14px;
     }
   </style>
 </head>
@@ -98,7 +140,7 @@
   <img src="logo.PNG" alt="Sekety Logo" class="logo">
 </header>
 
-<div class="container">
+<div class="container section">
 
   <h1>Sekety – Trusted, Community-Driven Transportation Platform</h1>
 
@@ -257,6 +299,28 @@
   <p><strong>Next Step:</strong> Visual prototypes, dashboards, and workflows will be layered onto this narrative to complete the portfolio presentation.</p>
 
 </div>
+
+<footer>
+  © 2026 — Sekety Case Study — Built by Amr
+</footer>
+
+<script>
+  // Header shadow on scroll
+  const header = document.querySelector("header");
+  window.addEventListener("scroll", () => {
+    header.classList.toggle("scrolled", window.scrollY > 4);
+  });
+
+  // Reveal sections on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add("reveal");
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll(".section, h2, p, ul, ol, .highlight-box")
+    .forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
