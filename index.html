@@ -51,8 +51,14 @@
     }
 
     .logo {
-      height: 48px;
+      height: 72px; /* bigger logo */
       object-fit: contain;
+    }
+
+    @media (max-width: 600px) {
+      .logo {
+        height: 56px; /* responsive on mobile */
+      }
     }
 
     .container {
